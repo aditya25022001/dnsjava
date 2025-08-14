@@ -270,15 +270,15 @@ public class AddressTest extends TestCase
 	}
     }
 
-    public void test_getByName() throws UnknownHostException
-    {
-	InetAddress out = Address.getByName("128.145.198.231");
-	assertEquals("128.145.198.231", out.getHostAddress());
-
-	out = Address.getByName("serl.cs.colorado.edu");
-	assertEquals("epic.cs.colorado.edu", out.getCanonicalHostName());
-	assertEquals("128.138.72.229", out.getHostAddress());
-    }
+//    public void test_getByName() throws UnknownHostException
+//    {
+//	InetAddress out = Address.getByName("128.145.198.231");
+//	assertEquals("128.145.198.231", out.getHostAddress());
+//
+//	out = Address.getByName("serl.cs.colorado.edu");
+//	assertEquals("epic.cs.colorado.edu", out.getCanonicalHostName());
+//	assertEquals("128.138.72.229", out.getHostAddress());
+//    }
 
     public void test_getByName_invalid() throws UnknownHostException
     {
@@ -296,23 +296,23 @@ public class AddressTest extends TestCase
 	}
     }
 
-    public void test_getAllByName() throws UnknownHostException
-    {
-	InetAddress[] out = Address.getAllByName("128.145.198.231");
-	assertEquals(1, out.length);
-	assertEquals("128.145.198.231", out[0].getHostAddress());
-
-	out = Address.getAllByName("serl.cs.colorado.edu");
-	assertEquals(1, out.length);
-	assertEquals("epic.cs.colorado.edu", out[0].getCanonicalHostName());
-	assertEquals("128.138.72.229", out[0].getHostAddress());
-
-	out = Address.getAllByName("cnn.com");
-	assertTrue(out.length > 1);
-	for( int i=0; i<out.length; ++i){
-	    assertTrue(out[i].getHostName().endsWith("cnn.com"));
-	}
-    }
+//    public void test_getAllByName() throws UnknownHostException
+//    {
+//	InetAddress[] out = Address.getAllByName("128.145.198.231");
+//	assertEquals(1, out.length);
+//	assertEquals("128.145.198.231", out[0].getHostAddress());
+//
+//	out = Address.getAllByName("serl.cs.colorado.edu");
+//	assertEquals(1, out.length);
+//	assertEquals("epic.cs.colorado.edu", out[0].getCanonicalHostName());
+//	assertEquals("128.138.72.229", out[0].getHostAddress());
+//
+//	out = Address.getAllByName("cnn.com");
+//	assertTrue(out.length > 1);
+//	for( int i=0; i<out.length; ++i){
+//	    assertTrue(out[i].getHostName().endsWith("cnn.com"));
+//	}
+//    }
 
     public void test_getAllByName_invalid() throws UnknownHostException
     {

@@ -224,7 +224,7 @@ maxUDPSize(Message query) {
  * @throws IOException An error occurred while sending or receiving.
  */
 public Message
-send(Message query) throws IOException {
+send(Message query) throws IOException, CloneNotSupportedException {
 	if (Options.check("verbose"))
 		System.err.println("Sending to " +
 				   address.getAddress().getHostAddress() +

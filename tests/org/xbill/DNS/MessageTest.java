@@ -54,9 +54,9 @@ public class MessageTest
 	    assertTrue(Arrays.equals(new Record[0], m.getSectionArray(3)));
 	    try {
 		m.getSectionArray(4);
-		fail("IndexOutOfBoundsException not thrown");
+		fail("IllegalArgumentException not thrown");
 	    }
-	    catch(IndexOutOfBoundsException e){}
+	    catch(IllegalArgumentException e){}
 	    Header h = m.getHeader();
 	    assertEquals(0, h.getCount(0));
 	    assertEquals(0, h.getCount(1));
@@ -74,9 +74,9 @@ public class MessageTest
 	    assertTrue(Arrays.equals(new Record[0], m.getSectionArray(3)));
 	    try {
 		m.getSectionArray(4);
-		fail("IndexOutOfBoundsException not thrown");
+		fail("IllegalArgumentException not thrown");
 	    }
-	    catch(IndexOutOfBoundsException e){}
+	    catch(IllegalArgumentException e){}
 	    Header h = m.getHeader();
 	    assertEquals(0, h.getCount(0));
 	    assertEquals(0, h.getCount(1));
@@ -104,6 +104,18 @@ public class MessageTest
 	    assertEquals(0, h.getCount(3));
 	    assertEquals(Opcode.QUERY, h.getOpcode());
 	    assertEquals(true, h.getFlag(Flags.RD));
+	}
+
+	public void test_normalize() throws WireParseException {
+		Record queryRecord =
+				Record.newRecord(Name.fromConstantString("example.com."), Type.MX, DClass.IN);
+		Message query = Message.newQuery(queryRecord);
+		Message response = new Message();
+		response.addRecord(queryRecord, Section.QUESTION);
+		response.addRecord(queryRecord, Section.ADDITIONAL);
+		response = response.normalize(query, true);
+		assertTrue(response.getSection(Section.ANSWER).isEmpty());
+		assertTrue(response.getSection(Section.ADDITIONAL).isEmpty());
 	}
 
     }
