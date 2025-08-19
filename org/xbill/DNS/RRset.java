@@ -2,6 +2,8 @@
 
 package org.xbill.DNS;
 
+import org.apache.commons.collections4.IteratorUtils;
+
 import java.io.Serializable;
 import java.util.*;
 
@@ -165,6 +167,10 @@ rrs() {
 	return iterator(true, true);
 }
 
+public List<Record> rrsNew(boolean cycle){
+	return IteratorUtils.toList(rrs(cycle));
+}
+
 /** Returns an Iterator listing all signature records */
 public synchronized Iterator
 sigs() {
@@ -253,6 +259,14 @@ toString() {
 	}
 	sb.append(" }");
 	return sb.toString();
+}
+
+public List<Record> sigsNew(){
+	return IteratorUtils.toList(sigs());
+}
+
+int getActualType() {
+	return first().getType();
 }
 
 }

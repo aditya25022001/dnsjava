@@ -79,7 +79,7 @@ void setTimeout(int secs);
  * @return The response
  * @throws IOException An error occurred while sending or receiving.
  */
-Message send(Message query) throws IOException;
+Message send(Message query) throws IOException, CloneNotSupportedException;
 
 /**
  * Asynchronously sends a message registering a listener to receive a callback

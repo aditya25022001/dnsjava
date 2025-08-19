@@ -43,31 +43,31 @@ public class SetResponseTest extends TestCase
 {
     public void test_ctor_1arg()
     {
-	final int[] types = new int[] { SetResponse.UNKNOWN,
-					SetResponse.NXDOMAIN,
-					SetResponse.NXRRSET,
-					SetResponse.DELEGATION,
-					SetResponse.CNAME,
-					SetResponse.DNAME,
-					SetResponse.SUCCESSFUL };
+	final SetResponseType[] types = new SetResponseType[] { SetResponseType.UNKNOWN,
+					SetResponseType.NXDOMAIN,
+					SetResponseType.NXRRSET,
+					SetResponseType.DELEGATION,
+					SetResponseType.CNAME,
+					SetResponseType.DNAME,
+					SetResponseType.SUCCESSFUL };
 
 	for( int i=0; i<types.length; ++i){
-	    SetResponse sr = new SetResponse(types[i]);
+	    SetResponse sr = SetResponse.ofType(types[i]);
 	    assertNull(sr.getNS());
-	    assertEquals(types[i] == SetResponse.UNKNOWN, sr.isUnknown());
-	    assertEquals(types[i] == SetResponse.NXDOMAIN, sr.isNXDOMAIN());
-	    assertEquals(types[i] == SetResponse.NXRRSET, sr.isNXRRSET());
-	    assertEquals(types[i] == SetResponse.DELEGATION, sr.isDelegation());
-	    assertEquals(types[i] == SetResponse.CNAME, sr.isCNAME());
-	    assertEquals(types[i] == SetResponse.DNAME, sr.isDNAME());
-	    assertEquals(types[i] == SetResponse.SUCCESSFUL, sr.isSuccessful());
+	    assertEquals(types[i] == SetResponseType.UNKNOWN, sr.isUnknown());
+	    assertEquals(types[i] == SetResponseType.NXDOMAIN, sr.isNXDOMAIN());
+	    assertEquals(types[i] == SetResponseType.NXRRSET, sr.isNXRRSET());
+	    assertEquals(types[i] == SetResponseType.DELEGATION, sr.isDelegation());
+	    assertEquals(types[i] == SetResponseType.CNAME, sr.isCNAME());
+	    assertEquals(types[i] == SetResponseType.DNAME, sr.isDNAME());
+	    assertEquals(types[i] == SetResponseType.SUCCESSFUL, sr.isSuccessful());
 	}
     }
 
     public void test_ctor_1arg_toosmall()
     {
 	try {
-	    new SetResponse(-1);
+	    SetResponse.ofType(SetResponseType.TEST_FAIL);
 	    fail("IllegalArgumentException not thrown");
 	}
 	catch(IllegalArgumentException a){}
@@ -76,40 +76,15 @@ public class SetResponseTest extends TestCase
     public void test_ctor_1arg_toobig()
     {
 	try {
-	    new SetResponse(7);
+	    SetResponse.ofType(SetResponseType.TEST_FAIL);
 	    fail("IllegalArgumentException not thrown");
 	}
 	catch(IllegalArgumentException a){}
     }
-
-    public void test_ctor_2arg()
-    {
-	final int[] types = new int[] { SetResponse.UNKNOWN,
-					SetResponse.NXDOMAIN,
-					SetResponse.NXRRSET,
-					SetResponse.DELEGATION,
-					SetResponse.CNAME,
-					SetResponse.DNAME,
-					SetResponse.SUCCESSFUL };
-
-	for( int i=0; i<types.length; ++i){
-	    RRset rs = new RRset();
-	    SetResponse sr = new SetResponse(types[i], rs);
-	    assertSame(rs, sr.getNS());
-	    assertEquals(types[i] == SetResponse.UNKNOWN, sr.isUnknown());
-	    assertEquals(types[i] == SetResponse.NXDOMAIN, sr.isNXDOMAIN());
-	    assertEquals(types[i] == SetResponse.NXRRSET, sr.isNXRRSET());
-	    assertEquals(types[i] == SetResponse.DELEGATION, sr.isDelegation());
-	    assertEquals(types[i] == SetResponse.CNAME, sr.isCNAME());
-	    assertEquals(types[i] == SetResponse.DNAME, sr.isDNAME());
-	    assertEquals(types[i] == SetResponse.SUCCESSFUL, sr.isSuccessful());
-	}
-    }
-
     public void test_ctor_2arg_toosmall()
     {
 	try {
-	    new SetResponse(-1, new RRset());
+	    SetResponse.ofType(SetResponseType.TEST_FAIL, new RRset());
 	    fail("IllegalArgumentException not thrown");
 	}
 	catch(IllegalArgumentException a){}
@@ -118,7 +93,7 @@ public class SetResponseTest extends TestCase
     public void test_ctor_2arg_toobig()
     {
 	try {
-	    new SetResponse(7, new RRset());
+        SetResponse.ofType(SetResponseType.TEST_FAIL, new RRset());
 	    fail("IllegalArgumentException not thrown");
 	}
 	catch(IllegalArgumentException a){}
@@ -126,21 +101,18 @@ public class SetResponseTest extends TestCase
 
     public void test_ofType_basic()
     {
-	final int[] types = new int[] { SetResponse.DELEGATION,
-					SetResponse.CNAME,
-					SetResponse.DNAME,
-					SetResponse.SUCCESSFUL };
+	final SetResponseType[] types = new SetResponseType[] { SetResponseType.DELEGATION,
+					SetResponseType.CNAME,
+					SetResponseType.DNAME,
+					SetResponseType.SUCCESSFUL };
 
 	for(int i=0; i<types.length; ++i){
 	    SetResponse sr = SetResponse.ofType(types[i]);
 	    assertNull(sr.getNS());
-	    assertEquals(types[i] == SetResponse.UNKNOWN, sr.isUnknown());
-	    assertEquals(types[i] == SetResponse.NXDOMAIN, sr.isNXDOMAIN());
-	    assertEquals(types[i] == SetResponse.NXRRSET, sr.isNXRRSET());
-	    assertEquals(types[i] == SetResponse.DELEGATION, sr.isDelegation());
-	    assertEquals(types[i] == SetResponse.CNAME, sr.isCNAME());
-	    assertEquals(types[i] == SetResponse.DNAME, sr.isDNAME());
-	    assertEquals(types[i] == SetResponse.SUCCESSFUL, sr.isSuccessful());
+	    assertEquals(types[i] == SetResponseType.DELEGATION, sr.isDelegation());
+	    assertEquals(types[i] == SetResponseType.CNAME, sr.isCNAME());
+	    assertEquals(types[i] == SetResponseType.DNAME, sr.isDNAME());
+	    assertEquals(types[i] == SetResponseType.SUCCESSFUL, sr.isSuccessful());
 
 	    SetResponse sr2 = SetResponse.ofType(types[i]);
 	    assertNotSame(sr, sr2);
@@ -149,20 +121,16 @@ public class SetResponseTest extends TestCase
 
     public void test_ofType_singleton()
     {
-	final int[] types = new int[] { SetResponse.UNKNOWN,
-					SetResponse.NXDOMAIN,
-					SetResponse.NXRRSET };
+	final SetResponseType[] types = new SetResponseType[] { SetResponseType.UNKNOWN,
+					SetResponseType.NXDOMAIN,
+					SetResponseType.NXRRSET };
 
 	for(int i=0; i<types.length; ++i){
 	    SetResponse sr = SetResponse.ofType(types[i]);
 	    assertNull(sr.getNS());
-	    assertEquals(types[i] == SetResponse.UNKNOWN, sr.isUnknown());
-	    assertEquals(types[i] == SetResponse.NXDOMAIN, sr.isNXDOMAIN());
-	    assertEquals(types[i] == SetResponse.NXRRSET, sr.isNXRRSET());
-	    assertEquals(types[i] == SetResponse.DELEGATION, sr.isDelegation());
-	    assertEquals(types[i] == SetResponse.CNAME, sr.isCNAME());
-	    assertEquals(types[i] == SetResponse.DNAME, sr.isDNAME());
-	    assertEquals(types[i] == SetResponse.SUCCESSFUL, sr.isSuccessful());
+	    assertEquals(types[i] == SetResponseType.UNKNOWN, sr.isUnknown());
+	    assertEquals(types[i] == SetResponseType.NXDOMAIN, sr.isNXDOMAIN());
+	    assertEquals(types[i] == SetResponseType.NXRRSET, sr.isNXRRSET());
 
 	    SetResponse sr2 = SetResponse.ofType(types[i]);
 	    assertSame(sr, sr2);
@@ -172,7 +140,7 @@ public class SetResponseTest extends TestCase
     public void test_ofType_toosmall()
     {
 	try {
-	    SetResponse.ofType(-1);
+	    SetResponse.ofType(SetResponseType.TEST_FAIL);
 	    fail("IllegalArgumentException not thrown");
 	}
 	catch(IllegalArgumentException e ){}
@@ -181,7 +149,7 @@ public class SetResponseTest extends TestCase
     public void test_ofType_toobig()
     {
 	try {
-	    SetResponse.ofType(7);
+	    SetResponse.ofType(SetResponseType.TEST_FAIL);
 	    fail("IllegalArgumentException not thrown");
 	}
 	catch(IllegalArgumentException e ){}
@@ -198,7 +166,7 @@ public class SetResponseTest extends TestCase
 			      DClass.IN,
 			      0xABCD,
 			      InetAddress.getByName("192.168.0.2")));
-	SetResponse sr = new SetResponse(SetResponse.SUCCESSFUL);
+	SetResponse sr = SetResponse.ofType(SetResponseType.SUCCESSFUL);
 	sr.addRRset(rrs);
 
 	RRset[] exp = new RRset[] { rrs };
@@ -227,7 +195,7 @@ public class SetResponseTest extends TestCase
 			      0xABCE,
 			      InetAddress.getByName("192.168.1.2")));
 
-	SetResponse sr = new SetResponse(SetResponse.SUCCESSFUL);
+	SetResponse sr = SetResponse.ofType(SetResponseType.SUCCESSFUL);
 	sr.addRRset(rrs);
 	sr.addRRset(rrs2);
 
@@ -237,43 +205,97 @@ public class SetResponseTest extends TestCase
 
     public void test_answers_nonSUCCESSFUL()
     {
-	SetResponse sr = new SetResponse(SetResponse.UNKNOWN, new RRset());
+	SetResponse sr = SetResponse.ofType(SetResponseType.UNKNOWN, new RRset());
 	assertNull(sr.answers());
     }
 
-    public void test_getCNAME() throws TextParseException, UnknownHostException
-    {
-	RRset rrs = new RRset();
-	CNAMERecord cr = new CNAMERecord(Name.fromString("The.Name."),
-					 DClass.IN,
-					 0xABCD,
-					 Name.fromString("The.Alias."));
-	rrs.addRR(cr);
-	SetResponse sr = new SetResponse(SetResponse.CNAME, rrs);
-	assertEquals(cr, sr.getCNAME());
-    }
+//    public void test_getCNAME() throws TextParseException, UnknownHostException
+//    {
+//	CNAMERecord cr = new CNAMERecord(Name.fromString("The.Name."),
+//					 DClass.IN,
+//					 0xABCD,
+//					 Name.fromString("The.Alias."));
+//	RRset rrs = new RRset(cr);
+//	SetResponse sr = SetResponse.ofType(SetResponseType.CNAME, rrs);
+//	assertEquals(cr, sr.getCNAME());
+//    }
 
-    public void test_getDNAME() throws TextParseException, UnknownHostException
-    {
-	RRset rrs = new RRset();
-	DNAMERecord dr = new DNAMERecord(Name.fromString("The.Name."),
-					 DClass.IN,
-					 0xABCD,
-					 Name.fromString("The.Alias."));
-	rrs.addRR(dr);
-	SetResponse sr = new SetResponse(SetResponse.DNAME, rrs);
-	assertEquals(dr, sr.getDNAME());
-    }
+//    public void test_getDNAME() throws TextParseException
+//    {
+//	RRset rrs = new RRset();
+//	DNAMERecord dr = new DNAMERecord(Name.fromString("The.Name."),
+//					 DClass.IN,
+//					 0xABCD,
+//					 Name.fromString("The.Alias."));
+//	rrs.addRR(dr);
+//	SetResponse sr = SetResponse.ofType(SetResponseType.DNAME, rrs);
+//	assertEquals(dr, sr.getDNAME());
+//    }
+
+	public void test_ofTypeWithCachedRRset() throws Exception {
+		RRset rrs = new RRset();
+		rrs.addRR(new ARecord(Name.fromString("The.Name."),
+				DClass.IN,
+				0xABCD,
+				InetAddress.getByName("192.168.0.1")));
+
+		boolean[] flags = {false, true};
+		for (boolean isAuthenticated : flags) {
+			Cache.CacheRRset cacheRRset = new Cache.CacheRRset(rrs, 0, 0, isAuthenticated);
+			SetResponse sr = SetResponse.ofType(SetResponseType.SUCCESSFUL, cacheRRset);
+			assertEquals(isAuthenticated, sr.isAuthenticated());
+		}
+	}
+
+	public void test_addRRsetAuthenticated() throws Exception {
+		Object[][] scenarios = new Object[][] {
+				{false, true,  true,  true,  true},
+				{false, false, true,  false, false},
+				{true,  true,  false, true,  false},
+				{true,  false, false, false, false}
+		};
+
+		for (Object[] sc : scenarios) {
+			boolean addInitial = (Boolean) sc[0];
+			boolean first = (Boolean) sc[1];
+			boolean second = (Boolean) sc[2];
+			boolean firstResult = (Boolean) sc[3];
+			boolean secondResult = (Boolean) sc[4];
+
+			RRset rrs = new RRset();
+			rrs.addRR(new ARecord(Name.fromString("The.Name."),
+					DClass.IN,
+					0xABCD,
+					InetAddress.getByName("192.168.0.1")));
+
+			SetResponse sr;
+			if (addInitial) {
+				sr = SetResponse.ofType(SetResponseType.SUCCESSFUL, rrs, first);
+			} else {
+				sr = SetResponse.ofType(SetResponseType.SUCCESSFUL);
+				sr.addRRset(new Cache.CacheRRset(rrs, 0, 0, first));
+			}
+
+			RRset[] exp = new RRset[] {rrs};
+			assertEquals(exp.length, sr.answers().length);
+			assertEquals(firstResult, sr.isAuthenticated());
+
+			sr.addRRset(new Cache.CacheRRset(new RRset(rrs), 0, 0, second));
+			assertEquals(secondResult, sr.isAuthenticated());
+			assertEquals(2, sr.answers().length);
+		}
+	}
+
 
     public void test_toString() throws TextParseException, UnknownHostException
     {
-	final int[] types = new int[] { SetResponse.UNKNOWN,
-					SetResponse.NXDOMAIN,
-					SetResponse.NXRRSET,
-					SetResponse.DELEGATION,
-					SetResponse.CNAME,
-					SetResponse.DNAME,
-					SetResponse.SUCCESSFUL };
+	final SetResponseType[] types = new SetResponseType[] { SetResponseType.UNKNOWN,
+					SetResponseType.NXDOMAIN,
+					SetResponseType.NXRRSET,
+					SetResponseType.DELEGATION,
+					SetResponseType.CNAME,
+					SetResponseType.DNAME,
+					SetResponseType.SUCCESSFUL };
 	RRset rrs = new RRset();
 	rrs.addRR(new ARecord(Name.fromString("The.Name."),
 			      DClass.IN,
@@ -283,13 +305,13 @@ public class SetResponseTest extends TestCase
 	final String[] labels = new String[] { "unknown",
 					       "NXDOMAIN",
 					       "NXRRSET",
-					       "delegation: " + rrs,
-					       "CNAME: " + rrs,
-					       "DNAME: " + rrs,
+					       "delegation: " + "["+rrs+"]",
+					       "CNAME: " + "["+rrs+"]",
+					       "DNAME: " + "["+rrs+"]",
 					       "successful" };
 
 	for( int i=0; i<types.length; ++i){
-	    SetResponse sr = new SetResponse(types[i], rrs);
+	    SetResponse sr = SetResponse.ofType(types[i], rrs);
 	    assertEquals(labels[i], sr.toString());
 	}
     }

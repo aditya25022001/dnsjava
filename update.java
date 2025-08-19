@@ -235,14 +235,14 @@ update(InputStream in) throws IOException {
 		catch (SocketException se) {
 			System.out.println("Socket error");
 		}
-		catch (IOException ioe) {
+		catch (IOException | CloneNotSupportedException ioe) {
 			System.out.println(ioe);
 		}
 	}
 }
 
 void
-sendUpdate() throws IOException {
+sendUpdate() throws IOException, CloneNotSupportedException {
 	if (query.getHeader().getCount(Section.UPDATE) == 0) {
 		print("Empty update message.  Ignoring.");
 		return;
@@ -408,7 +408,7 @@ doGlue(Tokenizer st) throws IOException {
 }
 
 void
-doQuery(Tokenizer st) throws IOException {
+doQuery(Tokenizer st) throws IOException, CloneNotSupportedException {
 	Record rec;
 	Tokenizer.Token token;
 

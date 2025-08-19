@@ -89,4 +89,8 @@ value(String s) {
 	return sections.getValue(s);
 }
 
+public static void check(int section) {
+	sections.check(section);
+}
+
 }
